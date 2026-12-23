@@ -8,7 +8,6 @@ import java.sql.Statement;
 import java.sql.Connection;
 
 public class Connection_db {
-
     public static void main(String[] args) throws SQLException {
         Connection connect = null;
         Statement s = null;

@@ -10,7 +10,6 @@ import raven.forms.Login;
 import raven.forms.T_D_login;
 
 public class MainForm extends BlurBackground {
-
     public MainForm() {
         ImageIcon icon = new ImageIcon(getClass().getResource("/raven/images/background6.png"));
         setOverlay(new StyleOverlay(new Color(50, 50, 50), 0.4f));
@@ -47,7 +46,6 @@ public class MainForm extends BlurBackground {
     add(title, "dock north,gap 0 6 6 6,height 50!");
     add(desktopPane);
 }
-
 
     private SystemMenu_pationt systemMenu1;
     private SystemMenu_doctor systemMenu2;

@@ -1,8 +1,6 @@
 package fbr;
 
-
 public class Border {
-
     public Point getTop() {
         return top;
     }
@@ -107,7 +105,6 @@ public class Border {
     }
 
     protected class Point {
-
         public float getLeft() {
             return left;
         }

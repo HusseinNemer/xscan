@@ -1,10 +1,8 @@
 # XScan
 
-A desktop app for a radiology center. Patients book scans, technicians upload the images, and radiologists write the reports.
+A desktop app for a radiology center. Patients book scans, technicians upload the images, and radiologists write the reports. This was my summer training project at the Islamic University of Lebanon.
 
 ![XScan home screen](assets/home.png)
-
-> My summer training project at the Islamic University of Lebanon. All data in this repository is made up or empty.
 
 ## What it does
 

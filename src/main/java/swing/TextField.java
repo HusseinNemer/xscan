@@ -15,7 +15,6 @@ import org.jdesktop.animation.timing.Animator;
 import org.jdesktop.animation.timing.TimingTargetAdapter;
 
 public class TextField extends JTextField {
-
     public String getHint() {
         return hint;
     }
@@ -83,7 +82,6 @@ public class TextField extends JTextField {
 
             @Override
             public void changedUpdate(DocumentEvent e) {
-
             }
         });
 

@@ -23,7 +23,6 @@ import java.util.List;
 import raven.forms.T_D_login;
 
 public class XRAY_image extends JPanel {
-
     private  JPanel contente;
     private final List<Integer> ssidList = new ArrayList<>();
     private swing.TextField search;
@@ -100,7 +99,6 @@ public class XRAY_image extends JPanel {
         String techShift = null;
 
         try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPass)) {
-
             String shiftQuery = """
                 SELECT t.shift
                 FROM technicians t
@@ -126,7 +124,6 @@ public class XRAY_image extends JPanel {
             
             
             
-            //la na3mella split bel search la 2e2dar 7ot 2aktar men part ma3 ba3d
             String[] terms = filter.split("\\s+");
             
             
@@ -170,9 +167,7 @@ for (int i = 0; i < terms.length; i++) {
             
            
 
-
-
-            SimpleDateFormat datet = new SimpleDateFormat("yyyy-MM-dd");//ba3mel display lal time
+            SimpleDateFormat datet = new SimpleDateFormat("yyyy-MM-dd");
             SimpleDateFormat timet = new SimpleDateFormat("HH:mm:ss");
             SimpleDateFormat datey = new SimpleDateFormat("EEEE, MMMM d, yyyy");
             SimpleDateFormat timey = new SimpleDateFormat("h:mm a");
@@ -196,7 +191,6 @@ for (int i = 0; i < terms.length; i++) {
     }
 }
 
-
                 try (ResultSet rs = ps.executeQuery()) {
                     boolean hasResults = false;
 
@@ -209,7 +203,7 @@ for (int i = 0; i < terms.length; i++) {
 
                         Date scanDate = datet.parse(rs.getString("scan_date"));
                         Date scanTime = timet.parse(rs.getString("scan_time"));
-                        String scanType = rs.getString("type");//5aleha 3a janeb 2e7teyat
+                        String scanType = rs.getString("type");
 
                         String nicedate = datey.format(scanDate);
                         String nicetime = timey.format(scanTime);

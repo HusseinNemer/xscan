@@ -1,7 +1,6 @@
 package raven.forms;
 
 public class ModelLocation {
-
     public String getTitle() {
         return title;
     }

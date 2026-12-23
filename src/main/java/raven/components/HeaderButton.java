@@ -9,7 +9,6 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
 public class HeaderButton extends JButton {
-
     private RippleEffect rippleEffect;
 
     public HeaderButton(String text) {

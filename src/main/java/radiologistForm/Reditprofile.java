@@ -1,6 +1,5 @@
 package radiologistForm;
 
-
 import com.formdev.flatlaf.FlatClientProperties;
 import net.miginfocom.swing.MigLayout;
 import raven.swing.blur.BlurChild;
@@ -14,8 +13,7 @@ import raven.forms.T_D_login;
 import raven.forms.passwordhash;
 
 public class Reditprofile extends JPanel {
-
-    private static final Color TEXT_COLOR = new Color(50, 50, 50);//hed lmafrod gray
+    private static final Color TEXT_COLOR = new Color(50, 50, 50);
     private static final float TITLE_FONT_SIZE = 22f;
 
     private swing.TextField name, email, age;
@@ -100,40 +98,12 @@ this.patientId = display();
     }
 
     private void info() {
-        //blurPanel.setLayout(new MigLayout("insets 30 30 30 30, fill", "[grow]", "[][grow]"));
-
-//        JLabel titleLabel = new JLabel("Edit Profile");
-//        titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, TITLE_FONT_SIZE));
-//        titleLabel.setForeground(TEXT_COLOR);
-
-//        JPanel formPanel = new JPanel(new MigLayout("wrap 2", "[right][grow]"));
-//        formPanel.setOpaque(false);
-
         name = createTextField("");
        
         oldpass = createpasstField("your current pass");
         newpass = createpasstField("new pass");
         confirm = createpasstField("new pass");
 
-//        formPanel.add(new JLabel("Full Name:"));
-//        formPanel.add(name);
-//        formPanel.add(new JLabel("Email:"));
-//        formPanel.add(email);
-//        formPanel.add(new JLabel("Age:"));
-//        formPanel.add(age);
-//        formPanel.add(new JLabel("Old Password:"));
-//        formPanel.add(oldpass);
-//        formPanel.add(new JLabel("New Password:"));
-//        formPanel.add(newpass);
-//        formPanel.add(new JLabel("Confirm Password:"));
-//        formPanel.add(confirm);
-
-//        JButton saveBtn = new JButton("Save Changes");
-//        saveBtn.addActionListener(e -> update());
-//
-//        blurPanel.add(titleLabel, "span, wrap");
-//        blurPanel.add(formPanel, "grow, wrap");
-//        blurPanel.add(saveBtn, "span");
     }
 
     private void fech() {
@@ -151,7 +121,6 @@ this.patientId = display();
 
         try (Connection conn = DriverManager.getConnection(url, user, pass);
              PreparedStatement ps = conn.prepareStatement(query)) {
-
             ps.setInt(1, patientId);
             ResultSet rs = ps.executeQuery();
 

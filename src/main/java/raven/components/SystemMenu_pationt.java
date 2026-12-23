@@ -31,7 +31,6 @@ import pationt_forms.schedual_view;
 import raven.forms.Login;
 
 public class SystemMenu_pationt extends BlurChild {
-
     public SystemMenu_pationt() {
         super(new Style()
                 .setBlur(30)
@@ -61,38 +60,28 @@ public class SystemMenu_pationt extends BlurChild {
             "width:5;" +
             "thumbInsets:0,0,0,0");
 
-    // header
     SimpleHeader header = new SimpleHeader(getHeaderData());
     header.setOpaque(false);
     add(header);
     add(scrollPane);
 
-//SwingUtilities.invokeLater(() -> {
-//    FormManager.getInstance().showForm("Simple Read Title", new JLabel("Read", SwingConstants.CENTER));
-//});
 }
-
 
     private SimpleHeaderData getHeaderData() {
         String username = Login.getuser();
         return new SimpleHeaderData()
                 .setTitle(username)
-               // .setDescription("email of the pationt.gmail.com")
                 .setIcon(new AvatarIcon(getClass().getResource("/raven/images/logo2.png"), 80, 80, 999));
     }
 
     private SimpleMenuOption getMenuOption() {
         raven.drawer.component.menu.data.MenuItem items[] = new raven.drawer.component.menu.data.MenuItem[]{
-               // new Item.Label("MAIN"),
-                //new Item("Dashboard", "dashboard.svg"),
                 new Item.Label("SCANS"),
                 new Item("AVAILABLE SCANS", "scan1.svg")
                         .subMenu("CT Scan")
                         .subMenu("ECO Scan")
                         .subMenu("Ultra_Sound Imiging")
                         .subMenu("XRAY Imiging"),
-                //new Item("Chat", "chat.svg"),
-                //new Item("Calendar", "calendar.svg"),
                 new Item.Label("TECHNICIAN "),
                 
                 new Item("SCHEDUAL", "dashboard.svg"),
@@ -110,9 +99,6 @@ public class SystemMenu_pationt extends BlurChild {
                         .subMenu("Beirut")
                         .subMenu("Baalbek")
                         
-                        //.subMenu("Saida")
-                       // .subMenu("Nabatieh")
-                        //.subMenu("Zahle")
                 ,
                
                 new Item("DOCTOR_NB", "phone.svg")
@@ -156,7 +142,6 @@ public class SystemMenu_pationt extends BlurChild {
                         
                         
                         
-                         // Top-level item clicks (ints.length == 1)
                      if (ints.length == 1) {
                         int index = ints[0];
 
@@ -180,7 +165,6 @@ public class SystemMenu_pationt extends BlurChild {
     int index = ints[0];
     int subIndex = ints[1];
 
-    // AVAILABLE SCANS submenus
     if (index == 0 && subIndex == 0) {
         FormManager.getInstance().showFormWithBlur("CT Scan Title", new CT());
     }
@@ -194,24 +178,13 @@ public class SystemMenu_pationt extends BlurChild {
         FormManager.getInstance().showFormWithBlur("X-Ray Title", new XRAY());
     }
 
-    // LOCATION submenus
     if (index == 3 && subIndex == 1) {
         FormManager.getInstance().showFormWithBlur("Baalbek Title", new JLabel("Coming SOON", SwingConstants.CENTER));
     }
     if (index == 3 && subIndex == 0) {
         FormManager.getInstance().showFormWithBlur("Beirut Title", new JLabel("Beirut", SwingConstants.CENTER));
     }
-//    if (index == 3 && subIndex == 2) {
-//        FormManager.getInstance().showFormWithBlur("Saida Title", new JLabel("Saida", SwingConstants.CENTER));
-//    }
-//    if (index == 3 && subIndex == 3) {
-//        FormManager.getInstance().showFormWithBlur("Nabatieh Title", new JLabel("Nabatieh", SwingConstants.CENTER));
-//    }
-//    if (index == 3 && subIndex == 4) {
-//        FormManager.getInstance().showFormWithBlur("Zahle Title", new JLabel("Zahle", SwingConstants.CENTER));
-//    }
 
-    // DOCTOR_NB submenus
     if (index == 4 && subIndex == 0) {
         FormManager.getInstance().showFormWithBlur("Doctor Beirut ", new Bdoctors_view());
     }
@@ -222,8 +195,6 @@ public class SystemMenu_pationt extends BlurChild {
         FormManager.getInstance().showFormWithBlur("Doctor Zahle", new Zdoctors_view1());
     }
 }
-
-
 
                     }
                 })

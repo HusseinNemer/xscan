@@ -15,7 +15,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-
 public class Login extends JPanel {
     
     
@@ -87,49 +86,6 @@ public Login(JFrame mainFrame, Runnable onLoginSuccess) {
         
         
         
-//cmdLogin.addActionListener(new ActionListener() {
-//    public void actionPerformed(ActionEvent e) {
-//        String username = txtUsername.getText();
-//        String enteredPassword = new String(txtPassword.getPassword());
-//
-//        try {
-//            Class.forName("com.mysql.cj.jdbc.Driver");
-//            try (Connection conn = DriverManager.getConnection(
-//                    raven.main.Db.URL,
-//                    raven.main.Db.USER,
-//                    raven.main.Db.PASSWORD
-//                )) {
-//
-//                String sql = "SELECT password FROM users WHERE username = ?";
-//                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-//                    stmt.setString(1, username);
-//                    try (ResultSet rs = stmt.executeQuery()) {
-//                        if (rs.next()) {
-//                            String storedEncrypted = rs.getString("password");
-//                            String decrypted = passwordhash.decryptPassword(storedEncrypted);
-//
-//                            if (decrypted.equals(enteredPassword)) {
-//                                yes = true ;
-//                                username1 = username;
-//                                mainFrame.dispose();
-//                                onLoginSuccess.run();
-//                            } else {
-//                                JOptionPane.showMessageDialog(frame, "Invalid username or password.");
-//                            }
-//                        } else {
-//                            JOptionPane.showMessageDialog(frame, "Invalid username or password.");
-//                        }
-//                    }
-//                }
-//            }
-//        } catch (Exception ex) {
-//            JOptionPane.showMessageDialog(frame, "Error: " + ex.getMessage());
-//            ex.printStackTrace();
-//        }
-//    }
-//});
-
-
 
 cmdLogin.addActionListener(new ActionListener() {
     private int failedAttempts = 0;
@@ -161,7 +117,6 @@ cmdLogin.addActionListener(new ActionListener() {
                     raven.main.Db.USER,
                     raven.main.Db.PASSWORD
             )) {
-
                 String sql = "SELECT password FROM users WHERE username = ? AND role = 'patient' AND is_active = TRUE";
                 try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, username);
@@ -180,22 +135,22 @@ cmdLogin.addActionListener(new ActionListener() {
                                 onLoginSuccess.run();
                             } else {
                                 
-                                failedAttempts++;//hay lal password
+                                failedAttempts++;
                                 if (failedAttempts >= 3) {
-                                    lockoutEndTime = System.currentTimeMillis() + (3 * 60 * 1000); //hay la ysyro bel min
+                                    lockoutEndTime = System.currentTimeMillis() + (3 * 60 * 1000);
                                     JOptionPane.showMessageDialog(frame,
                                             "Too many failed attempts. Account locked for 3 minutes.",
                                             "Account Locked",
                                             JOptionPane.ERROR_MESSAGE);
                                 } else {
                                     JOptionPane.showMessageDialog(frame,
-                                            "Invalid username or password. Attempts left: " + (3 - failedAttempts),//hawn men2olo ba3d 3endak 2aday lak faneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeen
+                                            "Invalid username or password. Attempts left: " + (3 - failedAttempts),
                                             "Login Failed",
                                             JOptionPane.ERROR_MESSAGE);
                                 }
                             }
                         } else {
-                            failedAttempts++;//w hayde lal username
+                            failedAttempts++;
                             if (failedAttempts >= 3) {
                                 lockoutEndTime = System.currentTimeMillis() + (3 * 60 * 1000); 
                                 JOptionPane.showMessageDialog(frame,
@@ -218,8 +173,6 @@ cmdLogin.addActionListener(new ActionListener() {
         }
     }
 });
-
-
 
  
  

@@ -16,7 +16,6 @@ import java.util.List;
 import raven.forms.Login;
 
 public class schedual_view extends JPanel {
-
     private static final Color PRIMARY_COLOR = new Color(59, 130, 246);
     private static final Color TEXT_COLOR = new Color(50, 50, 50);
     private static final float TITLE_FONT_SIZE = 22f;
@@ -25,7 +24,7 @@ public class schedual_view extends JPanel {
     private final JPanel ta7dyd;
 
    
-    private final List<JCheckBox> checkBoxes = new ArrayList<>();//checkboxes lezem ye7tewe 3a kol l check box
+    private final List<JCheckBox> checkBoxes = new ArrayList<>();
     private final List<Integer> ssid = new ArrayList<>();
 
     public schedual_view() {
@@ -85,128 +84,6 @@ public class schedual_view extends JPanel {
         add(blurPanel, BorderLayout.CENTER);
     }
 
-//    public void loadLabels(JPanel container) {
-//        container.removeAll();
-//        checkBoxes.clear();
-//        ssid.clear();
-//        String myname = Login.getuser();
-//
-//        String url = raven.main.Db.URL; 
-//        String user = raven.main.Db.USER;                                                    
-//        String pass = raven.main.Db.PASSWORD;                                           
-//
-//        String query = """
-//            SELECT s.id AS scheduled_id, u.username, u.full_name, s.scheduled_time, sc.type
-//            FROM scheduled_scans s
-//            JOIN users u ON s.patient_id = u.id
-//            JOIN scans sc ON s.scan_id = sc.id
-//            WHERE u.username = ?
-//            ORDER BY s.scheduled_time
-//        """;
-//
-//        try (Connection conn = DriverManager.getConnection(url, user, pass);
-//             PreparedStatement ps = conn.prepareStatement(query)) {
-//
-//            ps.setString(1, myname); 
-//
-//            try (ResultSet rs = ps.executeQuery()) {
-//                SimpleDateFormat dbDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-//                SimpleDateFormat displayDateFormat = new SimpleDateFormat("EEEE, MMMM d, yyyy");
-//                SimpleDateFormat displayTimeFormat = new SimpleDateFormat("h:mm a");
-//
-//                boolean found = false;
-//                while (rs.next()) {
-//                    found = true;
-//                    int scheduledId = rs.getInt("scheduled_id");
-//                    String username = rs.getString("username");
-//                    String fullName = rs.getString("full_name");
-//                    String rawDatetime = rs.getString("scheduled_time");
-//                    String scanType = rs.getString("type");
-//
-//                    Date dateObj = dbDateFormat.parse(rawDatetime);
-//                    String formattedDate = displayDateFormat.format(dateObj);
-//                    String formattedTime = displayTimeFormat.format(dateObj);
-//
-//                    // Appointment card
-//                    JPanel card = new JPanel();
-//                    card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-//                    card.setOpaque(false);
-//                    card.setAlignmentX(Component.LEFT_ALIGNMENT);
-//                    card.setBorder(BorderFactory.createCompoundBorder(
-//                        BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)),
-//                        BorderFactory.createEmptyBorder(10, 10, 15, 10)
-//                    ));
-//
-//                    //halla2 lal check box
-//                    JCheckBox cb = new JCheckBox(); //3mlt checkbox
-//                    cb.setOpaque(false); //kramet l background
-//                    cb.setAlignmentX(Component.LEFT_ALIGNMENT);//7atayta 3al left 
-//                    cb.addItemListener(ev -> {
-//                        if (ev.getStateChange() == ItemEvent.SELECTED) {
-//                            for (JCheckBox other : checkBoxes) { //2eza lother check box ma besewo l cb 
-//                                if (other != cb) other.setSelected(false);
-//                            }
-//                        }
-//                    });
-//                    checkBoxes.add(cb);
-//                    ssid.add(scheduledId);
-//
-//                    // mna3mel tartyb w add lal tables 
-//                    JLabel lblUsername = new JLabel("Username: " + username);
-//                    lblUsername.setFont(lblUsername.getFont().deriveFont(Font.BOLD, 14f));
-//                    JLabel lblFullName = new JLabel("Full Name: " + fullName);
-//                    JLabel lblDate = new JLabel("Date: " + formattedDate);
-//                    JLabel lblTime = new JLabel("Time: " + formattedTime);
-//                    JLabel lblScanType = new JLabel("Scan Type: " + scanType);
-//
-//                    // Assemble: checkbox then fields
-//                    JPanel topRow = new JPanel(new BorderLayout());
-//                    topRow.setOpaque(false);
-//                    topRow.add(cb, BorderLayout.WEST);
-//                    JLabel header = new JLabel(""); // placeholder to keep alignment
-//                    topRow.add(header, BorderLayout.CENTER);
-//                    card.add(topRow);
-//                    card.add(Box.createVerticalStrut(5));
-//
-//                    card.add(lblUsername);
-//                    card.add(Box.createVerticalStrut(2));
-//                    card.add(lblFullName);
-//                    card.add(Box.createVerticalStrut(2));
-//                    card.add(lblDate);
-//                    card.add(Box.createVerticalStrut(2));
-//                    card.add(lblTime);
-//                    card.add(Box.createVerticalStrut(2));
-//                    card.add(lblScanType);
-//
-//                    container.add(card);
-//                    container.add(Box.createVerticalStrut(2)); //mase7a bayneton
-//                }
-//                
-//                
-//                
-//                String username3 = Login.getuser();
-//
-//                if (!found) {
-//                    JLabel none = new JLabel("No scheduled scans found for user:"+ username3);
-//                    none.setForeground(Color.DARK_GRAY);
-//                    none.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
-//                    none.setAlignmentX(Component.LEFT_ALIGNMENT);
-//                    container.add(none);
-//                }
-//
-//                container.revalidate();
-//                container.repaint();
-//            }
-//
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            JOptionPane.showMessageDialog(this,
-//                "Failed to load scheduled scans: " + e.getMessage(),
-//                "Error", JOptionPane.ERROR_MESSAGE);
-//        }
-//        
-//        
-//    }
     
     public void loadLabels(JPanel container) {
     container.removeAll();
@@ -231,13 +108,10 @@ public class schedual_view extends JPanel {
     JOIN scans sc ON s.scan_id = sc.id
     WHERE u.username = ? AND s.is_active = TRUE
     ORDER BY s.scan_date, s.scan_time
-""";// true =1 
-
-
+""";
 
     try (Connection conn = DriverManager.getConnection(url, user, pass);
          PreparedStatement ps = conn.prepareStatement(query)) {
-
         ps.setString(1, myname);
         
         
@@ -329,7 +203,6 @@ public class schedual_view extends JPanel {
     }
 }
 
-
     private void onDeleteSelected() {
     int selectedIndex = -1;
     for (int i = 0; i < checkBoxes.size(); i++) {
@@ -348,7 +221,6 @@ public class schedual_view extends JPanel {
     String user = raven.main.Db.USER;                                                   
     String pass = raven.main.Db.PASSWORD;                                          
 
-    // Soft delete: mark is_active = FALSE instead of physical delete
     String updateSql = "UPDATE scheduled_scans SET is_active = FALSE WHERE id = ?";
 
     int confirm = JOptionPane.showConfirmDialog(this,
@@ -358,7 +230,6 @@ public class schedual_view extends JPanel {
 
     try (Connection conn = DriverManager.getConnection(url, user, pass);
          PreparedStatement ps = conn.prepareStatement(updateSql)) {
-
         ps.setInt(1, scheduledId);
         int affected = ps.executeUpdate();
         if (affected > 0) {
@@ -372,7 +243,6 @@ public class schedual_view extends JPanel {
         JOptionPane.showMessageDialog(this, "Failed to delete: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
 }
-
 
     private String colorToHex(Color color) {
         return String.format("#%02x%02x%02x", color.getRed(), color.getGreen(), color.getBlue());

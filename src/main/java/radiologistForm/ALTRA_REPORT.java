@@ -23,7 +23,6 @@ import java.util.List;
 import raven.forms.T_D_login;
 
 public class ALTRA_REPORT extends JPanel {
-
     private JPanel contente;
     private final List<Integer> ssid = new ArrayList<>();
     private swing.TextField search;
@@ -100,7 +99,6 @@ public class ALTRA_REPORT extends JPanel {
         try (Connection conn = DriverManager.getConnection(dburl, dbuser, dbpass)) {
             
             
-//la na3mella split bel search la 2e2dar 7ot 2aktar men part ma3 ba3d
             String[] terms = filter.split("\\s+");
             
             
@@ -220,7 +218,7 @@ for (int i = 0; i < terms.length; i++) {
                                 return;
                             }
                             insertR(schedid, reportText, nothmn);
-                            load(search.getText().trim()); // hed ktyyyyyyr mham halakne la l2ayto
+                            load(search.getText().trim());
                         });
 
                         JPanel insertPanel = new JPanel(new BorderLayout());
@@ -354,7 +352,6 @@ for (int i = 0; i < terms.length; i++) {
         JOptionPane.showMessageDialog(this, "Failed to update report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
 }
-
 
     private swing.TextField Search(String placeholder) {
         swing.TextField txt = new swing.TextField();

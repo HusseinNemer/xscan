@@ -9,12 +9,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 public class passwordhash {
-
     private static final String ALGORITHM = "AES/GCM/NoPadding";
-    private static final int IV_SIZE = 12;           // 96 bits
-    private static final int TAG_LENGTH_BIT = 128;   // 128-bit tag
+    private static final int IV_SIZE = 12;
+    private static final int TAG_LENGTH_BIT = 128;
 
-    // Derive 256-bit AES key using SHA-256 
     private static SecretKeySpec deriveKey() throws Exception {
         MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
         byte[] key = sha256.digest(raven.main.Db.secretKey().getBytes(StandardCharsets.UTF_8));
@@ -34,7 +32,6 @@ public class passwordhash {
 
             byte[] encrypted = cipher.doFinal(password.getBytes(StandardCharsets.UTF_8));
 
-            // Combine IV + ciphertext
             byte[] encryptedWithIv = new byte[IV_SIZE + encrypted.length];
             System.arraycopy(iv, 0, encryptedWithIv, 0, IV_SIZE);
             System.arraycopy(encrypted, 0, encryptedWithIv, IV_SIZE, encrypted.length);

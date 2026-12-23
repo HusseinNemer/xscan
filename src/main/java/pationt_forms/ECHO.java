@@ -25,7 +25,6 @@ import raven.popup.component.PopupController;
 import raven.toast.Notifications;
 
 public class ECHO extends JPanel {
-
     private TextField txtDate, txtNotes;  
     private JButton[] timeSlots;
     private JButton submitBtn;
@@ -149,71 +148,6 @@ public class ECHO extends JPanel {
         add(blurPanel);
     }
 
-//    private void onSubmit() {
-//    String date = txtDate.getText().trim();
-//    String notes = txtNotes.getText().trim();
-//
-//    if (date.isEmpty() || selectedTimeSlot == null) {
-//        MessageAlerts.getInstance().showMessage("Missing Data", "Please select a date and a time slot.", MessageAlerts.MessageType.WARNING, MessageAlerts.OK_OPTION, new PopupCallbackAction() {
-//            @Override
-//            public void action(PopupController pc, int i) {
-//                if (i == MessageAlerts.OK_OPTION) {
-//                    System.out.println("Click ok");
-//                }
-//            }
-//        });
-//        return;
-//    }
-//
-//    try {
-//        Connection conn = DriverManager.getConnection(raven.main.Db.URL, raven.main.Db.USER, raven.main.Db.PASSWORD);
-//
-//        String myname = Login.getuser();
-//        String getUserIdSQL = "SELECT id FROM users WHERE username = ?";
-//        PreparedStatement getUserStmt = conn.prepareStatement(getUserIdSQL);
-//        getUserStmt.setString(1, myname);  
-//        ResultSet rs = getUserStmt.executeQuery();
-//
-//        if (rs.next()) {
-//            int patientId = rs.getInt("id");
-//            int scanId = 3; 
-//
-//            String scheduledDateTimeStr = date + " " + selectedTimeSlot;
-//            SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm a");
-//            SimpleDateFormat sqlFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-//            String formattedDateTime = sqlFormat.format(inputFormat.parse(scheduledDateTimeStr));
-//
-//            int scanDay = Integer.parseInt(date.substring(8));
-//            String scanMonth = date.substring(5, 7); 
-//
-//            String insertSQL = "INSERT INTO scheduled_scans (patient_id, scan_id, scheduled_time, scan_month, scan_day, patient_note) VALUES (?, ?, ?, ?, ?, ?)";
-//            PreparedStatement stmt = conn.prepareStatement(insertSQL);
-//            stmt.setInt(1, patientId);
-//            stmt.setInt(2, scanId);
-//            stmt.setString(3, formattedDateTime);
-//            stmt.setString(4, scanMonth);
-//            stmt.setInt(5, scanDay);
-//            stmt.setString(6, notes);
-//
-//            stmt.executeUpdate();
-//
-//            confirmationLabel.setText("<html><center>Your ECO is scheduled for:<br><b>" +
-//                formatDate(date) + "</b> at <b>" + selectedTimeSlot + "</b>");
-//            confirmationPanel.setVisible(true);
-//            Notifications.getInstance().show(Notifications.Type.SUCCESS, Notifications.Location.TOP_CENTER, "X-Ray scheduled successfully!");
-//
-//        } else {
-//            JOptionPane.showMessageDialog(this, "Logged in user not found.");
-//        }
-//
-//        conn.close();
-//
-//    } catch (Exception ex) {
-//        ex.printStackTrace();
-//        JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
-//    }
-//}
-
     
     private void onSubmit() {
     String date = txtDate.getText().trim();
@@ -235,7 +169,6 @@ public class ECHO extends JPanel {
     }
 
     try (Connection conn = DriverManager.getConnection(raven.main.Db.URL, raven.main.Db.USER, raven.main.Db.PASSWORD)) {
-
         String myname = Login.getuser();
         String getUserIdSQL = "SELECT id FROM users WHERE username = ?";
         PreparedStatement getUserStmt = conn.prepareStatement(getUserIdSQL);
@@ -344,7 +277,6 @@ public class ECHO extends JPanel {
     private void updateCalendar(JPanel calendarPanel, Calendar cal, int originalMonth, int originalYear) {
         calendarPanel.removeAll();
         
-        // day headers b7aded l day lbade bel 2asme2
         String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
         for (String day : days) {
             JLabel label = new JLabel(day, SwingConstants.CENTER);

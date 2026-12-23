@@ -1,6 +1,3 @@
-
-
-
 package raven.components;
 
 import com.formdev.flatlaf.FlatClientProperties;
@@ -34,7 +31,6 @@ import radiologistForm.XRAY_REPORT;
 import raven.forms.T_D_login;
 
 public class SystemMenu_doctor extends BlurChild {
-
     public SystemMenu_doctor() {
         super(new Style()
                 .setBlur(30)
@@ -49,7 +45,7 @@ public class SystemMenu_doctor extends BlurChild {
     }
 
     private void init() {
-    setLayout(new MigLayout("wrap,fill", "[fill]", "[grow 0][fill]"));//men faw2 la ta7t menbalesh men l 0 wel 'y' howe lbyet8ayar l 'x' bedalo 0
+    setLayout(new MigLayout("wrap,fill", "[fill]", "[grow 0][fill]"));
     simpleMenu = new SimpleMenu(getMenuOption());
 
     simpleMenu.setOpaque(false);
@@ -63,29 +59,22 @@ public class SystemMenu_doctor extends BlurChild {
             "trackArc:999;" +
             "width:5;" +
             "thumbInsets:0,0,0,0");
-// part L header 
     SimpleHeader header = new SimpleHeader(getHeaderData());
     header.setOpaque(false);
     add(header);
     add(scrollPane);
 
-//SwingUtilities.invokeLater(() -> {
-//    FormManager.getInstance().showForm("Simple Read Title", new JLabel("Read", SwingConstants.CENTER));
-//});
 }
 
 String nothmn = T_D_login.getuser();
     private SimpleHeaderData getHeaderData() {
         return new SimpleHeaderData()
                 .setTitle(nothmn)
-                //.setDescription("email of the doctor.gmail.com") 2ensa ma 2ela 3aze kont bade 2a3mel llogin bel email bas balke ken la account mzayyaf 
                 .setIcon(new AvatarIcon(getClass().getResource("/raven/images/logo2.png"), 80, 80, 999));
     }
 
     private SimpleMenuOption getMenuOption() {
         raven.drawer.component.menu.data.MenuItem items[] = new raven.drawer.component.menu.data.MenuItem[]{
-               // new Item.Label("MAIN"),
-                //new Item("Dashboard", "dashboard.svg"),
                 new Item.Label("PATIENTS"),
             
                 new Item("SCANS", "scan1.svg")
@@ -193,7 +182,6 @@ String nothmn = T_D_login.getuser();
                         
                         
                         
-
 
                     }
                 })

@@ -1,5 +1,3 @@
--- XScan database structure.
--- Rebuilt from the project report and the queries in the code. It holds no real people.
 CREATE DATABASE IF NOT EXISTS xscanf CHARACTER SET utf8mb4;
 USE xscanf;
 
@@ -103,7 +101,6 @@ CREATE TABLE doctors (
     urls           VARCHAR(255)
 );
 
--- The code uses these ids: 1 CT, 2 X-ray, 3 Echo, 4 Ultrasound.
 INSERT INTO scans (id, type, duration_minutes, price, is_active) VALUES
     (1, 'CT', 30, 150.00, TRUE),
     (2, 'X-ray', 15, 50.00, TRUE),
@@ -111,6 +108,5 @@ INSERT INTO scans (id, type, duration_minutes, price, is_active) VALUES
     (4, 'Ultrasound', 20, 80.00, TRUE),
     (5, 'MRI', 45, 400.00, FALSE);
 
--- A made-up doctor, for testing the directory page.
 INSERT INTO doctors (Dname, phonenb, country, city, specialization, urls) VALUES
     ('Dr. Test Example', '00 000 000', 'Lebanon', 'Beirut', 'Radiology', 'https://example.com');

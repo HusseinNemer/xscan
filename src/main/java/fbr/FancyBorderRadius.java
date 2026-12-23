@@ -6,9 +6,7 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 
-
 public class FancyBorderRadius {
-
     public double getWidth() {
         return width;
     }

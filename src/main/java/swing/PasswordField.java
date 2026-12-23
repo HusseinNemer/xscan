@@ -15,7 +15,6 @@ import org.jdesktop.animation.timing.Animator;
 import org.jdesktop.animation.timing.TimingTargetAdapter;
 
 public class PasswordField extends JPasswordField {
-
     public String getHint() {
         return hint;
     }
@@ -83,7 +82,6 @@ public class PasswordField extends JPasswordField {
 
             @Override
             public void changedUpdate(DocumentEvent e) {
-
             }
         });
 

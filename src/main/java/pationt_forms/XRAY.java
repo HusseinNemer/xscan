@@ -25,7 +25,6 @@ import raven.popup.component.PopupController;
 import raven.toast.Notifications;
 
 public class XRAY extends JPanel {
-
     private TextField txtDate, txtNotes; 
     private JButton[] timeSlots;
     private JButton submitBtn;
@@ -169,7 +168,6 @@ public class XRAY extends JPanel {
     }
 
     try (Connection conn = DriverManager.getConnection(raven.main.Db.URL, raven.main.Db.USER, raven.main.Db.PASSWORD)) {
-
         String myname = Login.getuser();
         String getUserIdSQL = "SELECT id FROM users WHERE username = ?";
         PreparedStatement getUserStmt = conn.prepareStatement(getUserIdSQL);
@@ -209,7 +207,6 @@ public class XRAY extends JPanel {
         JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
     }
 }
-
 
     private void showCalendarPopup() {
         JPopupMenu popup = new JPopupMenu();

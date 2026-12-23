@@ -10,7 +10,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class FormManager {
-
     private static FormManager instance;
     private JDesktopPane desktopPane;
 
@@ -22,7 +21,6 @@ public class FormManager {
     }
 
     private FormManager() {
-
     }
 
     public void setDesktopPane(JDesktopPane desktopPane) {

@@ -15,7 +15,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-
 public class T_D_login extends JPanel {
     
     
@@ -33,7 +32,7 @@ private JFrame mainFrame;
 
 public T_D_login(JFrame mainFrame, Runnable onLoginSuccess) {
     this.mainFrame = mainFrame;
-    this.onLoginSuccess = onLoginSuccess; // Store the callback
+    this.onLoginSuccess = onLoginSuccess;
     init();
 }
 
@@ -45,7 +44,6 @@ public T_D_login(JFrame mainFrame, Runnable onLoginSuccess) {
         JLabel title = new JLabel("Login to your account", SwingConstants.CENTER);
         JTextField txtUsername = new JTextField();
         JPasswordField txtPassword = new JPasswordField();
-        //JCheckBox chRememberMe = new JCheckBox("Remember me");
         JButton cmdLogin = new JButton("Login");
         title.putClientProperty(FlatClientProperties.STYLE, "" +
                 "font:bold +10");
@@ -83,58 +81,12 @@ public T_D_login(JFrame mainFrame, Runnable onLoginSuccess) {
         add(txtUsername);
         add(new JLabel("Password"), "gapy 10");
         add(txtPassword);
-        //add(chRememberMe);
         add(cmdLogin, "gapy 30");
         
         JFrame frame = new JFrame("Patient Signup");
         
         
         
-//cmdLogin.addActionListener(new ActionListener() {
-//    public void actionPerformed(ActionEvent e) {
-//        String username = txtUsername.getText();
-//        String enteredPassword = new String(txtPassword.getPassword());
-//
-//        try {
-//            Class.forName("com.mysql.cj.jdbc.Driver");
-//            try (Connection conn = DriverManager.getConnection(
-//                    raven.main.Db.URL,
-//                    raven.main.Db.USER,
-//                    raven.main.Db.PASSWORD
-//                )) {
-//
-//                String sql = "SELECT password FROM technicians WHERE username = ?";
-//                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-//                    stmt.setString(1, username);
-//                    try (ResultSet rs = stmt.executeQuery()) {
-//                        if (rs.next()) {
-//                            String storedEncrypted = rs.getString("password");
-//                            String decrypted = passwordhash.decryptPassword(storedEncrypted);
-//
-//                            if (decrypted.equals(enteredPassword)) {
-//                                noo = true ;
-//                                username2 = username;
-//                                mainFrame.dispose();
-//                                onLoginSuccess.run();
-//                            } else {
-//                                JOptionPane.showMessageDialog(frame, "Invalid username or password.");
-//                            }
-//                        } else {
-//                            JOptionPane.showMessageDialog(frame, "Invalid username or password.");
-//                        }
-//                    }
-//                }
-//            }
-//        } catch (Exception ex) {
-//            JOptionPane.showMessageDialog(frame, "Error: " + ex.getMessage());
-//            ex.printStackTrace();
-//        }
-//    }
-//});
-
-
-
-
 
 cmdLogin.addActionListener(new ActionListener() {
     public void actionPerformed(ActionEvent e) {
@@ -148,7 +100,6 @@ cmdLogin.addActionListener(new ActionListener() {
                     raven.main.Db.USER,
                     raven.main.Db.PASSWORD
                 )) {
-
                 String sql = "SELECT password, role FROM users WHERE username = ? AND is_active = 1";
                 try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, username);
@@ -160,7 +111,6 @@ cmdLogin.addActionListener(new ActionListener() {
                             String decrypted = passwordhash.decryptPassword(storedEncrypted);
 
                             if (decrypted.equals(enteredPassword)) {
-
                                 if (role.equalsIgnoreCase("technician")) {
                                     noo = true;      
                                    
@@ -192,8 +142,6 @@ cmdLogin.addActionListener(new ActionListener() {
         }
     }
 });
-
-
 
  
  

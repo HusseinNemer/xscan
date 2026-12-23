@@ -30,11 +30,9 @@ public class Main extends JFrame {
 
  setLocationRelativeTo(null);
         
-        //hed login with callback la ya3mel launch 3al second application(2ane msame application)
-        //lsabeb 7atta ma 7atayto overlay (application) kramet 2eza sar 2aya 3otl b l home page ma yodrob kol l syst...
         login = new Login(this, () -> {
             EventQueue.invokeLater(() -> {
-                new Application().setVisible(true); //byefta7 l application class
+                new Application().setVisible(true);
             });
         });
         

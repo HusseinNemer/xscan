@@ -22,7 +22,6 @@ import java.util.List;
 import raven.forms.Login;
 
 public class Pimage extends JPanel {
-
     private JPanel contente;
     private final List<Integer> ssid = new ArrayList<>();
     private swing.TextField search;
@@ -100,7 +99,6 @@ public class Pimage extends JPanel {
             
             
             
-            //la na3mella split bel search la 2e2dar 7ot 2aktar men part ma3 ba3d
             String[] terms = filter.split("\\s+");
             
             
@@ -151,7 +149,6 @@ for (int i = 0; i < terms.length; i++) {
             SimpleDateFormat timey = new SimpleDateFormat("h:mm a");
 
             try (PreparedStatement ps = conn.prepareStatement(query.toString())) {
-
                  if (!filter.isEmpty()) {
     int idx = 1;
     for (String term : terms) {
@@ -223,13 +220,11 @@ for (int i = 0; i < terms.length; i++) {
                         JLabel tech = new JLabel("Technician: " + techname);
                         JLabel radio = new JLabel("Radiologist: " + radioname);
                         JLabel date = new JLabel("Date: " + nicedate);
-                        //JLabel time = new JLabel("Time: " + nicetime);
 
                         textBox.add(name);
                         textBox.add(tech);
                         textBox.add(radio);
                         textBox.add(date);
-                        //textBox.add(time);
 
                         JTextArea reportDisplay = new JTextArea(
                                 report != null ? report : "No report yet"
@@ -328,243 +323,3 @@ for (int i = 0; i < terms.length; i++) {
     }
 }
 
-//import radiologistForm.*;
-//import net.miginfocom.swing.MigLayout;
-//import raven.swing.blur.BlurChild;
-//import raven.swing.blur.style.*;
-//
-//import javax.imageio.ImageIO;
-//import javax.swing.*;
-//import java.awt.*;
-//import java.awt.event.MouseAdapter;
-//import java.awt.event.MouseEvent;
-//import java.awt.image.BufferedImage;
-//import java.io.File;
-//import java.sql.*;
-//import java.text.SimpleDateFormat;
-//import java.util.Date;
-//import raven.forms.Login;
-//
-//public class PREPORT_WITH_IMAGE extends JPanel {
-//
-//    private static final Color PRIMARY_COLOR = new Color(59, 130, 246);
-//    private static final Color TEXT_COLOR = new Color(50, 50, 50);
-//    private static final float TITLE_FONT_SIZE = 22f;
-//
-//    private final JPanel contentPanel;
-//
-//    public PREPORT_WITH_IMAGE() {
-//        setOpaque(false);
-//        setLayout(new BorderLayout());
-//
-//        BlurChild blurPanel = createBlurPanel();
-//
-//        contentPanel = new JPanel();
-//        contentPanel.setOpaque(false);
-//        contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
-//
-//        JScrollPane scrollPane = new JScrollPane(contentPanel);
-//        scrollPane.setOpaque(false);
-//        scrollPane.getViewport().setOpaque(false);
-//        scrollPane.setBorder(null);
-//        scrollPane.setViewportBorder(null);
-//        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-//
-//        JLabel titleLabel = new JLabel("Scheduled Scans with Medical Images and Reports");
-//        titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, TITLE_FONT_SIZE));
-//        titleLabel.setForeground(TEXT_COLOR);
-//
-//        blurPanel.setLayout(new MigLayout("insets 30 30 30 30, fill", "[fill]", "[][grow]"));
-//        blurPanel.add(titleLabel, "wrap");
-//        blurPanel.add(scrollPane, "grow");
-//
-//        add(blurPanel, BorderLayout.CENTER);
-//        loadData();
-//    }
-//
-//    private BlurChild createBlurPanel() {
-//        return new BlurChild(new Style()
-//                .setBlur(15)
-//                .setBorder(new StyleBorder(20).setBorderWidth(0f).setOpacity(0f))
-//                .setOverlay(new StyleOverlay(new Color(255, 255, 255), 0.1f)));
-//    }
-//
-//    private void loadData() {
-//        contentPanel.removeAll();
-//
-//        String url = raven.main.Db.URL;
-//        String user = raven.main.Db.USER;
-//        String pass = raven.main.Db.PASSWORD;
-//
-//        String scanQuery = """
-//            SELECT s.id AS scheduled_id, u.username, u.full_name, s.scheduled_time, sc.type, u.id as patient_id
-//            FROM scheduled_scans s
-//            JOIN users u ON s.patient_id = u.id
-//            JOIN scans sc ON s.scan_id = sc.id
-//            WHERE u.username = ?
-//            ORDER BY s.scheduled_time
-//        """;
-//
-//        String imageQuery = """
-//            SELECT image_url FROM medical_images
-//            WHERE patient_id = ? AND scheduled_scan_id = ?
-//            ORDER BY uploaded_at DESC LIMIT 1
-//        """;
-//
-//        String reportQuery = """
-//            SELECT report_text FROM reports
-//            WHERE patient_id = ? AND scheduled_scan_id = ?
-//            ORDER BY created_at DESC LIMIT 1
-//        """;
-//
-//        try (Connection conn = DriverManager.getConnection(url, user, pass);
-//             PreparedStatement scanStmt = conn.prepareStatement(scanQuery);
-//             PreparedStatement imageStmt = conn.prepareStatement(imageQuery);
-//             PreparedStatement reportStmt = conn.prepareStatement(reportQuery)) {
-//String itsme = Login.getuser();
-//            scanStmt.setString(1, itsme);  
-//            ResultSet rs = scanStmt.executeQuery();
-//
-//            boolean hasResults = false;
-//
-//            while (rs.next()) {
-//                hasResults = true;
-//
-//                int scheduledId = rs.getInt("scheduled_id");
-//                int patientId = rs.getInt("patient_id");
-//                String username = rs.getString("username");
-//                String fullName = rs.getString("full_name");
-//                String rawDatetime = rs.getString("scheduled_time");
-//                String scanType = rs.getString("type");
-//
-//                Date dateObj = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(rawDatetime);
-//                String formattedDate = new SimpleDateFormat("EEEE, MMMM d, yyyy").format(dateObj);
-//                String formattedTime = new SimpleDateFormat("h:mm a").format(dateObj);
-//
-//                String imageUrl = null;
-//                imageStmt.setInt(1, patientId);
-//                imageStmt.setInt(2, scheduledId);
-//                ResultSet imageRs = imageStmt.executeQuery();
-//                if (imageRs.next()) {
-//                    imageUrl = imageRs.getString("image_url");
-//                }
-//                imageRs.close();
-//
-//                String reportText = null;
-//                reportStmt.setInt(1, patientId);
-//                reportStmt.setInt(2, scheduledId);
-//                ResultSet reportRs = reportStmt.executeQuery();
-//                if (reportRs.next()) {
-//                    reportText = reportRs.getString("report_text");
-//                }
-//                reportRs.close();
-//
-//                JPanel card = new JPanel(new BorderLayout());
-//                card.setOpaque(false);
-//                card.setAlignmentX(Component.LEFT_ALIGNMENT);
-//                card.setBorder(BorderFactory.createCompoundBorder(
-//                        BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)),
-//                        BorderFactory.createEmptyBorder(10, 10, 15, 10)
-//                ));
-//
-//                JPanel textPanel = new JPanel();
-//                textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
-//                textPanel.setOpaque(false);
-//
-//                textPanel.add(label("Username: " + username));
-//                textPanel.add(label("Full Name: " + fullName));
-//                textPanel.add(label("Date: " + formattedDate));
-//                textPanel.add(label("Time: " + formattedTime));
-//                textPanel.add(Box.createVerticalStrut(5));
-//
-//                if (reportText != null) {
-//                    JLabel reportLabel = new JLabel("<html><b>Report:</b> " + reportText + "</html>");
-//                    reportLabel.setForeground(new Color(20, 20, 20));
-//                    textPanel.add(reportLabel);
-//                } else {
-//                    JLabel noReportLabel = new JLabel("No Report Available");
-//                    noReportLabel.setForeground(Color.GRAY);
-//                    textPanel.add(noReportLabel);
-//                }
-//
-//                JPanel imagePanel = new JPanel(new BorderLayout());
-//                imagePanel.setOpaque(false);
-//                imagePanel.setPreferredSize(new Dimension(150, 150));
-//
-//                if (imageUrl != null && !imageUrl.isEmpty()) {
-//                    try {
-//                        BufferedImage originalImage = ImageIO.read(new File(imageUrl));
-//                        ImageIcon icon = new ImageIcon(originalImage);
-//                        JLabel imageLabel = new JLabel();
-//                        imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
-//                        imageLabel.setIcon(resizeImage(icon, 140, 140));
-//                        imageLabel.addMouseListener(new MouseAdapter() {
-//                            boolean expanded = false;
-//
-//                            @Override
-//                            public void mouseClicked(MouseEvent e) {
-//                                if (expanded) {
-//                                    imageLabel.setIcon(resizeImage(icon, 140, 140));
-//                                } else {
-//                                    imageLabel.setIcon(resizeImage(icon, 300, 300));
-//                                }
-//                                expanded = !expanded;
-//                                revalidate();
-//                                repaint();
-//                            }
-//                        });
-//
-//                        BlurChild blurImg = new BlurChild(new Style()
-//                                .setBlur(10)
-//                                .setBorder(new StyleBorder(10).setBorderWidth(1f).setOpacity(0.4f))
-//                                .setOverlay(new StyleOverlay(new Color(255, 255, 255, 80), 0.1f)));
-//                        blurImg.setLayout(new BorderLayout());
-//                        blurImg.add(imageLabel, BorderLayout.CENTER);
-//                        imagePanel.add(blurImg, BorderLayout.CENTER);
-//                    } catch (Exception ex) {
-//                        ex.printStackTrace();
-//                        imagePanel.add(new JLabel("Image load failed"), BorderLayout.CENTER);
-//                    }
-//                } else {
-//                    JLabel noImageLabel = new JLabel("No Image");
-//                    noImageLabel.setForeground(Color.GRAY);
-//                    noImageLabel.setHorizontalAlignment(SwingConstants.CENTER);
-//                    imagePanel.add(noImageLabel, BorderLayout.CENTER);
-//                }
-//
-//                card.add(textPanel, BorderLayout.CENTER);
-//                card.add(imagePanel, BorderLayout.EAST);
-//
-//                contentPanel.add(card);
-//                contentPanel.add(Box.createVerticalStrut(10));
-//            }
-//
-//            if (!hasResults) {
-//                JLabel none = new JLabel("No scheduled scans found.");
-//                none.setForeground(Color.DARK_GRAY);
-//                none.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
-//                none.setAlignmentX(Component.LEFT_ALIGNMENT);
-//                contentPanel.add(none);
-//            }
-//
-//            contentPanel.revalidate();
-//            contentPanel.repaint();
-//
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
-//        }
-//    }
-//
-//    private JLabel label(String text) {
-//        JLabel label = new JLabel(text);
-//        label.setFont(label.getFont().deriveFont(Font.PLAIN, 13f));
-//        return label;
-//    }
-//
-//    private ImageIcon resizeImage(ImageIcon icon, int width, int height) {
-//        Image img = icon.getImage();
-//        Image resized = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-//        return new ImageIcon(resized);
-//    }
-//}

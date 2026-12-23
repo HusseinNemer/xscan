@@ -25,7 +25,6 @@ import raven.popup.component.PopupController;
 import raven.toast.Notifications;
 
 public class CT extends JPanel {
-
     private TextField txtDate, txtNotes;  
     private JButton[] timeSlots;
     private JButton submitBtn;
@@ -172,7 +171,6 @@ public class CT extends JPanel {
     }
 
     try (Connection conn = DriverManager.getConnection(raven.main.Db.URL, raven.main.Db.USER, raven.main.Db.PASSWORD)) {
-
         String myname = Login.getuser();
         String getUserIdSQL = "SELECT id FROM users WHERE username = ?";
         PreparedStatement getUserStmt = conn.prepareStatement(getUserIdSQL);
@@ -212,8 +210,6 @@ public class CT extends JPanel {
         JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
     }
 }
-
-
 
     private void showCalendarPopup() {
         JPopupMenu popup = new JPopupMenu();
@@ -272,13 +268,12 @@ public class CT extends JPanel {
         popup.add(panel);
 
         
-        popup.show(txtDate, txtDate.getWidth(), 0);//7ATAYTA 3al width hawn 
+        popup.show(txtDate, txtDate.getWidth(), 0);
     }
 
     private void updateCalendar(JPanel calendarPanel, Calendar cal, int originalMonth, int originalYear) {
         calendarPanel.removeAll();
         
-        //haw l header lal day 
         String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
         for (String day : days) {
             JLabel label = new JLabel(day, SwingConstants.CENTER);
@@ -302,7 +297,6 @@ public class CT extends JPanel {
             day.setOpaque(true);
             day.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
             
-            // w hed l stile l 5atyr 
             Calendar today = Calendar.getInstance();
             if (cal.get(Calendar.YEAR) == today.get(Calendar.YEAR) &&
                 cal.get(Calendar.MONTH) == today.get(Calendar.MONTH) &&
@@ -311,7 +305,6 @@ public class CT extends JPanel {
                 day.setBorder(BorderFactory.createLineBorder(new Color(100, 149, 237)));
             }
             
-            // Hover effect ya kbyr l2ayt l 7alle
             day.addMouseListener(new MouseAdapter() {
         @Override
         public void mouseEntered(MouseEvent e) {

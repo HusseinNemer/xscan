@@ -1,8 +1,6 @@
 package fbr;
 
-
 public class FancyAnimation {
-
     public FancyAnimation(String start, String end) {
         this.start = new Border(start).toArray();
         this.end = new Border(end).toArray();

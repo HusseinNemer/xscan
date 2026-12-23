@@ -20,7 +20,6 @@ import java.awt.geom.Ellipse2D;
 import java.util.List;
 
 public class HomeOverlay extends JWindow {
-
     public PanelOverlay getOverlay() {
         return overlay;
     }
@@ -30,7 +29,7 @@ public class HomeOverlay extends JWindow {
 
     public HomeOverlay(JFrame frame, List<ModelLocation> locations) {
         super(frame);
-        this.mainFrame = frame;  // 2awel lshy ma kona mesta3mleno ka frame ba3dayn ttarayna kramet ne2dar nente2el men page la page 
+        this.mainFrame = frame;
         this.locations = locations;
         init();
     }
@@ -43,7 +42,6 @@ public class HomeOverlay extends JWindow {
     }
 
     public class PanelOverlay extends JPanel {
-
         public void setEventHomeOverlay(EventHomeOverlay eventHomeOverlay) {
             this.eventHomeOverlay = eventHomeOverlay;
         }
@@ -83,7 +81,7 @@ public class HomeOverlay extends JWindow {
             createPageButton();
             createLogin();
             createsignup();
-            createAbout();//appeard la2eno se set the x position to 100%
+            createAbout();
             createTDlogin();
             JPanel panel = new JPanel(new MigLayout("wrap", "", "[]30[]"));
             panel.setOpaque(false);
@@ -94,7 +92,7 @@ public class HomeOverlay extends JWindow {
             cmdReadMore = new JButton("Read More");
             
             
-            textTitle.setOpaque(false);//kramet l background color
+            textTitle.setOpaque(false);
             textTitle.setEditable(false);
             textTitle.putClientProperty(FlatClientProperties.STYLE, "" +
                     "font:bold +40;" +
@@ -276,11 +274,9 @@ public class HomeOverlay extends JWindow {
         
         
        private void createLogin() {
-    // pss both mainFrame and the login 
     panelLogin = new Login(mainFrame, () -> {
-        // this will run after successful login
-        mainFrame.dispose(); // bsaker the login window
-        new Application().setVisible(true); // befta7 lapplication class
+        mainFrame.dispose();
+        new Application().setVisible(true);
     });
     add(panelLogin, "pos 100% 0.5al,w 350");
 }
@@ -293,16 +289,14 @@ public class HomeOverlay extends JWindow {
         private void createAbout() {
             panelabout = new About();
             add(panelabout, "pos 100% 0.5al,w 350");
-        }// set position on 100% la 7atta ne5feha
+        }
         
         private void createTDlogin() {
-    // pss both mainFrame and the login 
     panelTDlogin = new T_D_login(mainFrame, () -> {
-        // this will run after successful login
-        mainFrame.dispose(); // bsaker the login window
-        new Application().setVisible(true); // befta7 lapplication class
+        mainFrame.dispose();
+        new Application().setVisible(true);
     });
-    add(panelTDlogin, "pos 100% 0.5al,w 350");//ma 7a tbayen 3al screen
+    add(panelTDlogin, "pos 100% 0.5al,w 350");
 }
 
         
@@ -443,7 +437,6 @@ public class HomeOverlay extends JWindow {
 
     return transform.createTransformedShape(shape);
 }
-
 
         private JPanel header;
         private JTextPane textTitle;

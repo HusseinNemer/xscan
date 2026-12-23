@@ -20,7 +20,6 @@ import java.util.List;
 import raven.forms.T_D_login;
 
 public class XRAY_view extends JPanel {
-
     private final Color PRIMARY_COLOR = new Color(59, 130, 246);
     private final Color TEXT_COLOR = new Color(50, 50, 50);
     private final float TFONTS = 22f;
@@ -132,7 +131,6 @@ public class XRAY_view extends JPanel {
         String nothmn = T_D_login.getuser();
 
         try (Connection conn = DriverManager.getConnection(url, user, pass)) {
-
             String shift = null;
             String shiftSql = "SELECT t.shift FROM technicians t JOIN users u ON t.user_id = u.id WHERE u.username = ?";
             try (PreparedStatement psShift = conn.prepareStatement(shiftSql)) {
@@ -151,7 +149,6 @@ public class XRAY_view extends JPanel {
                 timeshift = " AND s.scan_time BETWEEN '13:00:00' AND '17:00:00' ";
             }
             
-            //la na3mella split bel search la 2e2dar 7ot 2aktar men part ma3 ba3d
             String[] terms = filter.split("\\s+");
             
             
@@ -165,7 +162,6 @@ for (int i = 0; i < terms.length; i++) {
             "s.scan_time LIKE ?" +
             ")");
 }
-//nafs lshy bas lshakl 8ayr be2dar 7oton string quary w 7ototn bel sa
             StringBuilder sb = new StringBuilder();
             sb.append("SELECT s.id AS scheduled_id, u.username, p.full_name, s.scan_date, s.scan_time, sc.type, s.patient_note ");
             sb.append("FROM scheduled_scans s ");
@@ -189,13 +185,11 @@ for (int i = 0; i < terms.length; i++) {
     }
 }
 
-
             sb.append("ORDER BY sc.type, s.scan_date, s.scan_time");
 
             String query = sb.toString();
 
             try (PreparedStatement ps = conn.prepareStatement(query)) {
-
                 if (!filter.isEmpty()) {
     int idx = 1;
     for (String term : terms) {
@@ -206,7 +200,6 @@ for (int i = 0; i < terms.length; i++) {
         ps.setString(idx++, like); 
     }
 }
-
 
                 try (ResultSet rs = ps.executeQuery()) {
                     SimpleDateFormat displayDateFormat = new SimpleDateFormat("EEEE, MMMM d, yyyy");
@@ -351,7 +344,6 @@ for (int i = 0; i < terms.length; i++) {
         int patientId = -1;
 
         try (Connection conn = DriverManager.getConnection(url, user, pass)) {
-
             String techQuery = "SELECT t.user_id FROM technicians t JOIN users u ON t.user_id = u.id WHERE u.username = ?";
             try (PreparedStatement psTech = conn.prepareStatement(techQuery)) {
                 psTech.setString(1, technicianUsername);
@@ -414,7 +406,6 @@ for (int i = 0; i < terms.length; i++) {
 
         try (Connection conn = DriverManager.getConnection(url, user, pass);
              PreparedStatement ps = conn.prepareStatement(deleteSql)) {
-
             ps.setInt(1, scheduledId);
             int affected = ps.executeUpdate();
             if (affected > 0) {

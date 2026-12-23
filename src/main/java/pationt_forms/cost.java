@@ -9,7 +9,6 @@ import java.awt.*;
 import java.sql.*;
 
 public class cost extends JPanel {
-
     private static final Color PRIMARY_COLOR = new Color(59, 130, 246);
     private static final Color TEXT_COLOR = new Color(50, 50, 50);
     private static final float TITLE_FONT_SIZE = 22f;
@@ -62,13 +61,11 @@ public class cost extends JPanel {
         String user = raven.main.Db.USER;
         String pass = raven.main.Db.PASSWORD;
 
-        // Load ALL scans instead of requiring a parameter
         String query = "SELECT type, duration_minutes, price, is_active FROM scans";
 
         try (Connection conn = DriverManager.getConnection(url, user, pass);
              PreparedStatement ps = conn.prepareStatement(query);
              ResultSet rs = ps.executeQuery()) {
-
             boolean found = false;
 
             while (rs.next()) {

@@ -25,7 +25,6 @@ import raven.popup.component.PopupController;
 import raven.toast.Notifications;
 
 public class ALTRA extends JPanel {
-
     private TextField txtDate, txtNotes; 
     
     private JButton[] timeSlots;
@@ -88,7 +87,6 @@ public class ALTRA extends JPanel {
         datePanel.setOpaque(false);
         datePanel.add(txtDate, BorderLayout.CENTER);
         datePanel.add(calendarBtn, BorderLayout.EAST);
-
 
         txtNotes = createTextField("Special notes (optional)");
 
@@ -171,7 +169,6 @@ public class ALTRA extends JPanel {
     }
 
     try (Connection conn = DriverManager.getConnection(raven.main.Db.URL, raven.main.Db.USER, raven.main.Db.PASSWORD)) {
-
         String myname = Login.getuser();
         String getUserIdSQL = "SELECT id FROM users WHERE username = ?";
         PreparedStatement getUserStmt = conn.prepareStatement(getUserIdSQL);

@@ -17,10 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import net.miginfocom.swing.MigLayout;
 
-
-
 public class Title extends BlurChild  {
-
     
     public Title() {
     super(null); 
@@ -29,7 +26,6 @@ public class Title extends BlurChild  {
 }
 
     private void init() {
-    //3am nesta3mel one row w many horizantal ya kbyyyyyr
     setLayout(new MigLayout("insets 0, fillx", "[]push", "[]"));
 
     JPanel horizontalMenu = new JPanel(new MigLayout("insets 5, gap 10, align center", "", "[]"));
@@ -71,8 +67,6 @@ for (int i = 0; i < names.length; i++) {
     horizontalMenu.add(btn);
 }
 
-
-
     JScrollPane scrollPane = new JScrollPane(horizontalMenu,
             JScrollPane.VERTICAL_SCROLLBAR_NEVER,
             JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
@@ -87,7 +81,6 @@ for (int i = 0; i < names.length; i++) {
             "thumbInsets:0,0,0,0;" 
             );
 
-    // Now add to the single horizontal row
     add(scrollPane, "growx");
 }
     
@@ -107,8 +100,7 @@ for (int i = 0; i < names.length; i++) {
                 .setOverlay(new StyleOverlay(new Color(0, 0, 0), 0.2f))
         ;
         
-    }//ma sta3malta halla2 5aleha la ba3dyn 
-
+    }
 
     
 

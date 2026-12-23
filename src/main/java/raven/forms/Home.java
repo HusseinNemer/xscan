@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Home extends JPanel {
-
     private List<ModelLocation> locations;
     private int index = 0;
     private HomeOverlay homeOverlay;
@@ -25,17 +24,12 @@ public class Home extends JPanel {
 
     private void init() {
         factory = new MediaPlayerFactory();
-//men3aref factory
 
         mediaPlayer = factory.mediaPlayers().newEmbeddedMediaPlayer();
-//men3aref l media player 
 
         Canvas canvas = new Canvas();
-//canvas mnesta3mela 3ashen na3mel display lal video 
 
         mediaPlayer.videoSurface().set(factory.videoSurfaces().newVideoSurface(canvas));
-//embed VLC media player functionality
-
 
         mediaPlayer.events().addMediaPlayerEventListener(new MediaPlayerEventAdapter() {
             @Override
@@ -45,11 +39,10 @@ public class Home extends JPanel {
                 }
             }
         });
-        setLayout(new BorderLayout());//men7ota kramet l 2etejeh n/s/e/w and center
-        add(canvas);//mna3mell add lal video 
+        setLayout(new BorderLayout());
+        add(canvas);
         
         
-        //if (login.geti()==1){stop();} test feshel 7a 5ale la zekret l 3h ldaya3ta 3a hall hal tary2a
 
     }
 
@@ -87,7 +80,6 @@ public class Home extends JPanel {
             mediaPlayer.controls().stop();
         }
         
-        //menshof 2awel lshy 2eza l status la2elo play fa lezem nwa2fo mnerja3 mna3mlo play
         
         mediaPlayer.media().play(location.getVideoPath());
         mediaPlayer.controls().play();

@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RippleEffect {
-
     private final Component component;
     private Color rippleColor = new Color(255, 255, 255);
     private List<Effect> effects;
@@ -51,7 +50,6 @@ public class RippleEffect {
     }
 
     private class Effect {
-
         private final Component component;
         private final Point location;
         private Animator animator;

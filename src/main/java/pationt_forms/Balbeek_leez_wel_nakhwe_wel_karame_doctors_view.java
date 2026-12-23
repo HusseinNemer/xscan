@@ -1,9 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package pationt_forms;
-
 
 import net.miginfocom.swing.MigLayout;
 import raven.swing.blur.BlurChild;
@@ -14,7 +9,6 @@ import java.awt.*;
 import java.sql.*;
 
 public class Balbeek_leez_wel_nakhwe_wel_karame_doctors_view extends JPanel {
-
     private static final Color PRIMARY_COLOR = new Color(59, 130, 246);
     private static final Color TEXT_COLOR = new Color(50, 50, 50);
     private static final float TITLE_FONT_SIZE = 22f;
@@ -72,7 +66,6 @@ public class Balbeek_leez_wel_nakhwe_wel_karame_doctors_view extends JPanel {
         try (Connection conn = DriverManager.getConnection(url, user, pass);
              PreparedStatement ps = conn.prepareStatement(query);
              ResultSet rs = ps.executeQuery()) {
-
             boolean found = false;
 
             while (rs.next()) {

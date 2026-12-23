@@ -9,7 +9,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class Application extends JFrame {
-
     private MainForm mainForm = new MainForm();
 
     public Application() {
@@ -24,7 +23,6 @@ public class Application extends JFrame {
         setLocationRelativeTo(null);
         getContentPane().add(mainForm);
         
-        //WindowsTabbed.getInstance().install(this, body);
     }
 
     public static void main(String[] args) {
@@ -32,6 +30,6 @@ public class Application extends JFrame {
         UIManager.put("defaultFont", new Font(FlatRobotoFont.FAMILY, Font.PLAIN, 13));
         FlatMacDarkLaf.setup();
         EventQueue.invokeLater(() -> new Application().setVisible(true));
-    }    //private javax.swing.JPanel body;
+    }
 
 }

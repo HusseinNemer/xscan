@@ -10,9 +10,7 @@ import javax.swing.JButton;
 import javax.swing.border.EmptyBorder;
 import fbr.FancyBorderRadius;
 
-
 public class Button extends JButton {
-
     private Shape shape;
     private final RippleEffect rippleEffect;
 

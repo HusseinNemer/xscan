@@ -30,7 +30,6 @@ import tecnition_form.XRAY_image;
 import tecnition_form.XRAY_view;
 
 public class SystemMenu_tecnition extends BlurChild {
-
     public SystemMenu_tecnition() {
         super(new Style()
                 .setBlur(30)
@@ -66,9 +65,6 @@ public class SystemMenu_tecnition extends BlurChild {
     add(header);
     add(scrollPane);
 
-//SwingUtilities.invokeLater(() -> {
-//    FormManager.getInstance().showForm("Simple Read Title", new JLabel("Read", SwingConstants.CENTER));
-//});
 }
 
         String nothmn = T_D_login.getuser();
@@ -76,7 +72,6 @@ public class SystemMenu_tecnition extends BlurChild {
     private SimpleHeaderData getHeaderData() {
         return new SimpleHeaderData()
                 .setTitle(nothmn)
-               // .setDescription("email of the pationt.gmail.com")
                 .setIcon(new AvatarIcon(getClass().getResource("/raven/images/logo2.png"), 80, 80, 999));
     }
 
@@ -171,7 +166,6 @@ public class SystemMenu_tecnition extends BlurChild {
             }
         );
 }
-
 
     private SimpleMenu simpleMenu;
 }

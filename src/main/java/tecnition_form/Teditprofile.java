@@ -1,6 +1,5 @@
 package tecnition_form;
 
-
 import radiologistForm.*;
 import com.formdev.flatlaf.FlatClientProperties;
 import net.miginfocom.swing.MigLayout;
@@ -15,8 +14,7 @@ import raven.forms.T_D_login;
 import raven.forms.passwordhash;
 
 public class Teditprofile extends JPanel {
-
-    private static final Color TEXT_COLOR = new Color(50, 50, 50);//hed lmafrod gray
+    private static final Color TEXT_COLOR = new Color(50, 50, 50);
     private static final float TITLE_FONT_SIZE = 22f;
 
     private swing.TextField name, email, age;
@@ -109,7 +107,6 @@ this.patientId = display();
         newpass = createpasstField("new pass");
         confirm = createpasstField("new pass");
 
-
     }
 
     private void fech() {
@@ -127,7 +124,6 @@ this.patientId = display();
 
         try (Connection conn = DriverManager.getConnection(url, user, pass);
              PreparedStatement ps = conn.prepareStatement(query)) {
-
             ps.setInt(1, patientId);
             ResultSet rs = ps.executeQuery();
 

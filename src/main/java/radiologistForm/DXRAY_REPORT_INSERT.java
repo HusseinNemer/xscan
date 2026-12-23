@@ -23,7 +23,6 @@ import java.util.List;
 import raven.forms.T_D_login;
 
 public class DXRAY_REPORT_INSERT extends JPanel {
-
     private JPanel contente;
     private final List<Integer> ssid = new ArrayList<>();
     private swing.TextField search;
@@ -41,14 +40,14 @@ public class DXRAY_REPORT_INSERT extends JPanel {
         title.setFont(title.getFont().deriveFont(Font.BOLD, 22f));
         title.setForeground(new Color(50, 50, 50));
         title.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
-        topPanel.add(title, BorderLayout.WEST);//hed 3al west byen7at faw2 2awel shy
+        topPanel.add(title, BorderLayout.WEST);
 
         JPanel searches = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         searches.setOpaque(false);
         search = Search("Name yy-mm-dd hh:mm");
         search.setPreferredSize(new Dimension(180, 30));
         searches.add(search);
-        topPanel.add(searches, BorderLayout.EAST);//l seach 3al east
+        topPanel.add(searches, BorderLayout.EAST);
 
         contente = new JPanel();
         contente.setOpaque(false);
@@ -135,7 +134,6 @@ for (int i = 0; i < terms.length; i++) {
         SimpleDateFormat timey = new SimpleDateFormat("h:mm a");
 
         try (PreparedStatement ps = conn.prepareStatement(query)) {
-
             if (!filter.isEmpty()) {
     int idx = 1;
     for (String term : terms) {
@@ -272,14 +270,12 @@ report.setPreferredSize(new Dimension(300, 30));
     }
 }
 
-
     private void insertR(int scheduledId, String reportText, String loggedRad) {
         String dbUrl = raven.main.Db.URL;
         String dbUser = raven.main.Db.USER;
         String dbPass = raven.main.Db.PASSWORD;
 
         try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPass)) {
-
             int radId = -1;
             try (PreparedStatement ps = conn.prepareStatement(
                     "SELECT r.user_id FROM radiologists r JOIN users u ON r.user_id = u.id WHERE u.username = ?")) {

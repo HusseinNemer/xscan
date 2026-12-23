@@ -1,9 +1,3 @@
-
-
-
-
-
-
 package raven.forms;
 
 import com.formdev.flatlaf.FlatClientProperties;
@@ -23,10 +17,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-
-
 public class signup extends JPanel {
-
     public signup() {
         init();
     }
@@ -122,63 +113,7 @@ public class signup extends JPanel {
         add(cmdsignup, "gapy 30");
         
 
-
-
-
 JFrame frame = new JFrame("Patient Signup");
-//cmdsignup.addActionListener(new ActionListener() {
-//            //MessageAlerts.getInstance().showMessage("Data Saving Failure", "Oops! We encountered an issue while attemptin");
-//            public void actionPerformed(ActionEvent e) {
-//                String fullName = txtname.getText();
-//                String username = txtusername.getText();
-//                String email = txtemail.getText();
-//                String password = new String(txtUPassword.getPassword());
-//                int age = Integer.parseInt(txtage.getText());
-//
-//                try {
-//                    // JDBC Connection
-//                    Class.forName("com.mysql.cj.jdbc.Driver");
-//                    Connection conn = DriverManager.getConnection(
-//                        raven.main.Db.URL,
-//                        raven.main.Db.USER,
-//                        raven.main.Db.PASSWORD
-//                    );
-//                    
-//                    String plainPassword = new String(txtUPassword.getPassword());
-//                    String hashedPassword = passwordhash.encryptPassword(plainPassword);
-//
-//                    String sql = "INSERT INTO users (username, email, password, full_name, age) VALUES (?, ?, ?, ?, ?)";
-//                    PreparedStatement stmt = conn.prepareStatement(sql);
-//                    stmt.setString(1, username);
-//                    stmt.setString(2, email);
-//                    stmt.setString(3, hashedPassword);
-//                    stmt.setString(4, fullName);
-//                    stmt.setInt(5, age);
-//
-//                    int result = stmt.executeUpdate();
-//                    if (result > 0) {
-////                        MessageAlerts.getInstance().showMessage("Data Saving Failure", "Oops! We encountered an issue while attempting to save your data. Please try again later or contact support for assistance. Apologies for any inconvenience caused.", MessageAlerts.MessageType.ERROR, MessageAlerts.OK_OPTION, new PopupCallbackAction() {
-////            @Override
-////            public void action(PopupController pc, int i) {
-////                if (i == MessageAlerts.OK_OPTION) {
-////                    System.out.println("Click ok");
-////                }
-////            }
-////        }); hed animation bas ma byemshe 7alo fy video bel back ground
-//
-//    JOptionPane.showMessageDialog(frame, "welcome to ower app");
-//                    } else {
-//                        //JOptionPane.showMessageDialog(frame, "Signup failed.");
-//                        System.out.println("hmn1");
-//                    }
-//
-//                    stmt.close();
-//                    conn.close();
-//                } catch (Exception ex) {
-//                    JOptionPane.showMessageDialog(frame, "Error: " + ex.getMessage());
-//                }
-//            }
-//        });
 
 cmdsignup.addActionListener(new ActionListener() {
     public void actionPerformed(ActionEvent e) {
@@ -259,10 +194,6 @@ cmdsignup.addActionListener(new ActionListener() {
         }
     }
 });
-
-
-
-
 
         
         
