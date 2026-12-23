@@ -1,0 +1,6 @@
+target/
+.idea/
+uploads/*
+!uploads/README.txt
+video/*
+!video/README.txt
